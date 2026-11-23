@@ -594,7 +594,7 @@
     <div class="indicator-pill" id="desktopIndicator">
       <span id="viewModeBadge">SPREAD VIEW</span>
       <span style="opacity: 0.3">|</span>
-      <span id="indicatorText">SPREAD <strong>01</strong> OF <strong>41</strong> (COVER)</span>
+      <span id="indicatorText">SPREAD <strong>01</strong> OF <strong>42</strong> (COVER)</span>
     </div>
 
     <!-- HEADER CONTROLS -->
@@ -682,8 +682,8 @@
 
   <script>
     // CONFIGURATION & CONSTANTS
-    const TOTAL_SPREADS = 41;
-    const TOTAL_PAGES = 80;
+    const TOTAL_SPREADS = 42;
+    const TOTAL_PAGES = 82;
 
     // CHAPTERS / MILESTONES DATA
     const chapters = [
@@ -712,9 +712,10 @@
       { spread: 35, page: 68, label: 'Ch. 18', title: 'The Handover Moment', desc: 'When Value Becomes Tangible' },
       { spread: 36, page: 70, label: 'Ch. 19', title: 'Recognition', desc: 'Industry Honors & Milestones' },
       { spread: 37, page: 72, label: 'Ch. 20', title: 'Numbers & Track Record', desc: 'Analytical 10-Year Track Record' },
-      { spread: 39, page: 76, label: 'Ch. 21', title: 'Systems: What Comes After Ten?', desc: 'The Next Institutional Horizon' },
-      { spread: 40, page: 78, label: 'Letter', title: 'Founder’s Closing Letter', desc: 'Olawale Ayilara / The Next Map' },
-      { spread: 41, page: 80, label: 'Cover',  title: 'Back Cover', desc: 'LandWey 2.0 Seal' }
+      { spread: 39, page: 76, label: 'Ch. 20', title: 'Lagos Real Estate by the Numbers', desc: 'Macro-Economic Foundations & Team' },
+      { spread: 40, page: 78, label: 'Ch. 21', title: 'Systems: What Comes After Ten?', desc: 'The Next Institutional Horizon' },
+      { spread: 41, page: 80, label: 'Letter', title: 'Founder’s Closing Letter', desc: 'Olawale Ayilara / The Next Map' },
+      { spread: 42, page: 82, label: 'Cover',  title: 'Back Cover', desc: 'LandWey 2.0 Seal' }
     ];
 
     // STATE
@@ -758,7 +759,7 @@
 
     function spreadToPages(spread) {
       if (spread === 1) return { start: 1, end: 1, label: 'COVER' };
-      if (spread === TOTAL_SPREADS) return { start: 80, end: 80, label: 'BACK COVER' };
+      if (spread === TOTAL_SPREADS) return { start: TOTAL_PAGES, end: TOTAL_PAGES, label: 'BACK COVER' };
       const p1 = (spread - 1) * 2;
       const p2 = p1 + 1;
       return { start: p1, end: p2, label: `PAGES ${String(p1).padStart(2, '0')}–${String(p2).padStart(2, '0')}` };
@@ -904,7 +905,7 @@
           thumb.dataset.index = p;
           thumb.innerHTML = `
             <img src="pages/page${p}.jpg" loading="lazy" alt="Page ${p}">
-            <div class="thumb-label">${p === 1 ? 'COV' : p === 80 ? 'BACK' : 'P.' + p}</div>
+            <div class="thumb-label">${p === 1 ? 'COV' : p === TOTAL_PAGES ? 'BACK' : 'P.' + p}</div>
           `;
           thumb.addEventListener('click', () => {
             currentPage = p;
